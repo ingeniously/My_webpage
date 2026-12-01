@@ -1,235 +1,587 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cedric Bassole · AI Engineer</title>
+  <meta name="description" content="Cedric Francois Bassole, Autonomous Driving Engineer / AI Scientist in Seoul. Vision-Language-Action models, trajectory prediction and multimodal AI for autonomous driving.">
+  <meta name="author" content="Yipene Cedric Francois Bassole">
+  <meta property="og:title" content="Cedric Bassole · AI Engineer, Autonomous Driving">
+  <meta property="og:description" content="Vision-Language-Action models, safety-aware trajectory prediction and multimodal reasoning for autonomous driving.">
+  <meta property="og:image" content="https://cedricbassole.dev/assets/img/pub/hybriddrivevla.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2338e1c6'%3ECB%3C/text%3E%3C/svg%3E">
 
-        <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-        <title>Cedric Francois Yipene Bassole | AI Engineer & Researcher</title>
-        <meta name="description" content=" Portfolio of Cedric-Francois Yipene Bassole, an AI Engineer and researcher specializing in Multimodal AI, Vision-Language-Action models, and AI Agents.">
-  
-        <!--===== CSS =====-->
-        <link rel="stylesheet" href="assets/css/styles.css">
-        <style>
-            .work__container {
-                align-items: start;
-                /* Prevents grid items from stretching out of proportion */
-            }
-    
-            .work__img {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
-                background-color: #fff;
-            }
-    
-            .work__img img {
-                width: 100%;
-                height: auto;
-                object-fit: contain;
-                border-radius: 0.25rem;
-            }
-         </style>
-    
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Cedric-Francois</a>
-                </div>
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                        <li class="nav__item"><a href="#proejets" class="nav__link">Projects</a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yipene Cedric Francois Bassole",
+    "alternateName": "Cedric Bassole",
+    "jobTitle": "Autonomous Driving Engineer / AI Scientist",
+    "worksFor": { "@type": "Organization", "name": "MotifDrive" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dongguk University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR" },
+    "url": "https://cedricbassole.dev",
+    "sameAs": [
+      "https://github.com/ingeniously",
+      "https://www.linkedin.com/in/cedric-fran%C3%A7ois-bassole",
+      "https://orcid.org/0009-0001-7892-5383"
+    ],
+    "knowsAbout": ["Vision-Language-Action models", "Autonomous driving", "Trajectory prediction", "Contrastive learning", "Physics-informed neural networks", "Retrieval-augmented generation"]
+  }
+  </script>
+</head>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a href="#top" class="nav__logo" aria-label="Home">
+        <span class="nav__mark">CB</span>
+        <span class="nav__name">Cedric Bassole</span>
+      </a>
+      <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#research" class="nav__link">Research</a>
+        <a href="#publications" class="nav__link">Publications</a>
+        <a href="#industry" class="nav__link">Industry</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span> Autonomous Driving Engineer / AI Scientist</p>
+          <h1 class="hero__title">Hi, I'm <em>Cedric Francois</em>.</h1>
+          <p class="hero__lede">
+            I work on perception, planning and trajectory prediction in autonomous driving, using
+            computer vision, multimodal AI and Vision-Language-Action models to build models that run
+            on real vehicles and autonomous systems.
+          </p>
+          <div class="hero__cta">
+            <a href="#publications" class="btn btn--primary">View publications</a>
+            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          </div>
+          <ul class="hero__social" aria-label="Profiles">
+            <li><a href="https://github.com/ingeniously" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/cedric-fran%C3%A7ois-bassole" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+            <li><a href="https://orcid.org/0009-0001-7892-5383" target="_blank" rel="noopener" aria-label="ORCID"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.37 4.38a.97.97 0 1 1 0 1.94.97.97 0 0 1 0-1.94zM6.6 7.5h1.53v10.22H6.6V7.5zm3.77 0h4.13c3.94 0 5.67 2.81 5.67 5.11 0 2.5-1.95 5.11-5.65 5.11h-4.15V7.5zm1.53 1.37v7.48h2.43c3.47 0 4.27-2.63 4.27-3.74 0-1.8-1.15-3.74-4.33-3.74H11.9z"/></svg></a></li>
+            <li><a href="mailto:bassoleyipene@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+          </ul>
+        </div>
+
+        <aside class="hero__card" aria-label="Profile summary">
+          <div class="portrait">
+            <img src="assets/img/portrait.jpg" alt="Portrait of Cedric Bassole" width="800" height="1029">
+                      </div>
+          <dl class="stats">
+            <div><dt>Publications</dt><dd><span class="count" data-to="5">5</span></dd></div>
+            <div><dt>CVPR</dt><dd>2026</dd></div>
+            <div><dt>SCIE journals</dt><dd><span class="count" data-to="3">3</span></dd></div>
+            <div><dt>Languages</dt><dd>EN · FR · KO</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="hero__band" aria-label="Animated bird's-eye view of a multi-hypothesis trajectory planner">
+        <canvas id="bev" class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__hud mono wrap" aria-hidden="true">
+          <span>live · multi-hypothesis rollout</span>
+          <span><i class="sw sw--safe"></i>safe</span>
+          <span><i class="sw sw--risk"></i>risk</span>
+          <span><i class="sw sw--coll"></i>collision</span>
+          <span><i class="sw sw--best"></i>selected (ToT-E)</span>
+          <span><i class="sw sw--agent"></i>agent forecast</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <header class="section__head">
+          <p class="kicker mono">01 — About</p>
+          <h2 class="section__title">About <em>me.</em></h2>
+        </header>
+        <div class="about__body">
+          <p>
+            I'm an AI engineer working on autonomous driving, currently at <strong>MotifDrive</strong> in Gangnam, Seoul.
+            My work covers Vision-Language-Action models, multimodal reasoning, trajectory prediction and perception.
+          </p>
+          <p>
+            Before that I was a research assistant at <strong>Dongguk University</strong>, where I published at
+            CVPR and in SCI journals. My background is in electronics and embedded systems.
+          </p>
+          <ul class="facts mono">
+            <li><span>based in</span>Gangnam, Seoul, South Korea</li>
+            <li><span>focus</span>Perception · planning · trajectory prediction · VLA · multimodal reasoning</li>
+            <li><span>languages</span>English · French · Korean</li>
+            <li><span>orcid</span><a href="https://orcid.org/0009-0001-7892-5383" target="_blank" rel="noopener">0009-0001-7892-5383</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="section section--alt" id="research">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">02 — Research</p>
+          <h2 class="section__title">Research <em>interests.</em></h2>
+        </header>
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/></svg></div>
+            <h3>Safe trajectory prediction</h3>
+            <p>Contrastive learning and constraint learning so that models can tell safe, risky and colliding trajectories apart.</p>
+            <ul class="tags"><li>Contrastive learning</li><li>Trajectory prediction</li><li>Safe control</li></ul>
+          </article>
+          <article class="pillar">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="14" height="12" rx="2"/><rect x="28" y="8" width="14" height="12" rx="2"/><rect x="17" y="30" width="14" height="12" rx="2"/><path d="M13 20v4h22v-4M24 24v6"/></svg></div>
+            <h3>Multimodal AI agents</h3>
+            <p>VLM agents, mixture-of-experts routing and RAG for driving scenarios and traffic rules.</p>
+            <ul class="tags"><li>VLM agents</li><li>MoE routing</li><li>RAG · LoRA</li></ul>
+          </article>
+          <article class="pillar">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><circle cx="10" cy="24" r="4"/><path d="M14 24c8 0 10-12 20-12M14 24h20M14 24c8 0 10 12 20 12"/><circle cx="38" cy="12" r="3"/><circle cx="38" cy="24" r="3"/><circle cx="38" cy="36" r="3"/></svg></div>
+            <h3>Deliberative driving</h3>
+            <p>VLA models that predict several candidate trajectories and pick the best one using chain-of-thought and tree-of-thought reasoning.</p>
+            <ul class="tags"><li>VLA</li><li>V-CoT</li><li>ToT</li><li>Planning</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section class="section" id="publications">
+      <div class="wrap">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="kicker mono">03 — Publications</p>
+            <h2 class="section__title"><em>Publications.</em></h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter publications">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="conf">Conference</button>
+            <button class="chip" data-filter="journal">Journal</button>
+            <button class="chip" data-filter="preprint">Preprint / review</button>
+          </div>
         </header>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I'am <span class="home__title-color">Cedric</span><br> AI Engineer</h1>
-
-                    <a href="#contact" class="button">Contact</a>
-                </div>
-
-                <div class="home__social">
-                    <a href="https://www.linkedin.com/in/cedric-françois-bassole" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
-                    <a href="https://github.com/ingeniously" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                </div>
-
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
-
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
-
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/about.jpg" alt="">
-                    </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle">I'am Cedric Francois Yipene Bassole</h2>
-                        <p class="about__text">AI Engineer with deep expertise in Multimodal AI, Large Language Models (LLMs), and AI Agents. Skilled in designing, training, and tuning AI agents, implementing Vision-Language-Action (VLA) models, with a strong track record of publications in top-tier conferences and SCI journals curently working for an ADAS development company in the Gangnam-gu district in Seoul(South Korea). Combines a foundational background in Industrial Electronics Engineering with cutting-edge AI research. Fluent in English, French, and Korean, and dedicated to building the next generation of intelligent, interactive systems.</p>           
-                    </div>                                   
-                </div>
-            </section>
-
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
-
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle">Professional Skills</h2>
-                        <p class="skills__text">My expertise spans from foundational engineering to state-of-the-art AI model development.</p>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-react skills__icon'></i>
-                                <span class="skills__name">MULTIMODAL AI</span>
-                            </div>
-                            <div class="skills__bar skills__html"></div>
-                            <div><span class="skills__percentage">95%</span></div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-react skills__icon'></i>
-                                <span class="skills__name">AI AGENTS</span>
-                            </div>
-                            <div class="skills__bar skills__css"></div>
-                            <div><span class="skills__percentage">90%</span></div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxs-car skills__icon'></i>
-                                <span class="skills__name">AUTONOMOUS SYSTEMS</span>
-                            </div>
-                            <div class="skills__bar skills__js"></div>
-                            <div><span class="skills__percentage">85%</span></div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-react skills__icon'></i>
-                                <span class="skills__name">VLA MODELS</span>
-                            </div>
-                            <div class="skills__bar skills__ux"></div>
-                            <div><span class="skills__percentage">85%</span></div>
-                        </div>
-                    </div>
-                    
-                    <div>              
-                        <img src="assets/img/work3.jpg" alt="" class="skills__img">
-                    </div>
-                </div>
-            </section>
-
-            <!--===== WORK (PROJECTS/PUBLICATIONS) =====-->
-            <section class="work section" id="projects">
-                <h2 class="section-title">Work</h2>
-
-                <div class="work__container bd-grid">
-                    <a href="#" class="work__card" id="work-vla">
-                        <div class="work__thumbnail">
-                            <img src="assets/img/work1.png" alt="HybridDriveVLA (CVPR 2026)">
-                        </div>
-                        <div class="work__info">
-                            <span class="work__venue work__venue--conf">CVPR 2026</span>
-                            <h3 class="work__title">HybridDriveVLA</h3>
-                            <p class="work__desc">Vision-Language-Action Model with Visual CoT Reasoning and ToT Evaluation for Autonomous Driving</p>
-                        </div>
-                    </a>
-                <a href="#" class="work__card" id="work-pinn">
-                         <div class="work__thumbnail">
-                             <img src="assets/img/work2.png" alt="Physics-informed neural network (Complex & Intelligent Systems)">
-                        </div>
-                        <div class="work__info">
-                            <span class="work__venue work__venue--journal">Complex & Intelligent Systems</span>
-                            <h3 class="work__title">Physics-Informed Neural Network</h3>
-                            <p class="work__desc">PINN and Momentum Contrastive Learning for Battery State of Health Estimation</p>
-                        </div>
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work3.png" alt="Enhanced RAG (Applied Sciences)">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work4.png" alt="Autonomous Driving Simulation Project">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work5.jpg" alt="Project">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work6.png" alt="Robotic Arm Control Project">
-                    </a>
-                </div>
-            </section>
-
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="mail" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" placeholder="Message" class="contact__input"></textarea>
-                        <input type="button" value="Send" class="contact__button button">
-                    </form>
-                </div>
-            </section>
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title">Cedric-Francois</p>
-            <div class="footer__social">
-                <a href="https://www.linkedin.com/in/cedric-françois-bassole" class="footer__icon"><i class='bx bxl-linkedin' ></i></a>
-                <a href="https://github.com/ingeniously" class="footer__icon"><i class='bx bxl-github' ></i></a>
+        <div class="pubs">
+          <!-- HybridDriveVLA -->
+          <article class="pub pub--feature" data-type="conf">
+            <figure class="pub__fig" data-lightbox>
+              <img src="assets/img/pub/hybriddrivevla.jpg" alt="HybridDriveVLA architecture: vision, language and action branches with V-CoT and ToT evaluation" loading="lazy">
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--conf">CVPR 2026</span><span>IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></div>
+              <h3 class="pub__title">HybridDriveVLA: Vision-Language-Action Model with Visual CoT Reasoning and ToT Evaluation for Autonomous Driving</h3>
+              <p class="pub__abs">A VLA model that anticipates future driving scenes with visual chain-of-thought, predicts multiple trajectories based on safety, comfort and progress, and selects the best one with tree-of-thought evaluation.</p>
+              <ul class="pub__keys">
+                <li><b>V-CoT</b> future-scene anticipation</li>
+                <li><b>3</b> aspect-conditioned trajectory hypotheses</li>
+                <li><b>ToT-E</b> search over candidate waypoints</li>
+              </ul>
             </div>
-            <p class="footer__copy">&#169; Cedric Francois. All rigths reserved</p>
-        </footer>
+          </article>
 
-    <!--===== MODAL =====-->
-    <div class="modal" id="work-modal">
-        <div class="modal__content">
-            <span class="modal__close" id="modal-close"><i class='bx bx-x'></i></span>
-            <h2 class="modal__title" id="modal-title"></h2>
-            <div class="modal__body" id="modal-body"></div>
+          <!-- Multi-constraint -->
+          <article class="pub" data-type="journal">
+            <figure class="pub__fig" data-lightbox>
+              <img src="assets/img/pub/multiconstraint.jpg" alt="Safety constraint learning architecture with two cascaded encoders and multi-task supervision" loading="lazy">
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--journal">Mathematics · SCIE</span><span>2026 · 14(15), 2810</span><span class="first">1st author</span></div>
+              <h3 class="pub__title">Big Data-Driven Multi-Constraint Learning for Adaptive Safe Driving Control</h3>
+              <p class="pub__authors"><b>Y. C. F. Bassole</b>, Y. Sung</p>
+              <p class="pub__abs">Two cascaded encoders turn driving conditions into a safety-constraint vector that guides steering and acceleration. Evaluated on nuScenes.</p>
+              <ul class="metrics mono">
+                <li><b>0.0189</b><span>steer MAE (norm.)</span></li>
+                <li><b>0.0387</b><span>accel MAE (norm.)</span></li>
+                <li><b>99.96%</b><span>safety accuracy</span></li>
+              </ul>
+              <div class="pub__links">
+                <a href="https://doi.org/10.3390/math14152810" target="_blank" rel="noopener" class="link-btn">Paper ↗</a>
+                <button class="link-btn" data-bib="bib-math">BibTeX</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PINN -->
+          <article class="pub" data-type="journal">
+            <figure class="pub__fig" data-lightbox>
+              <img src="assets/img/pub/pinn-moco.jpg" alt="PINN-based estimation combined with momentum contrastive learning for battery SoH" loading="lazy">
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--journal">Complex &amp; Intelligent Systems · SCIE Q1</span><span>Springer · 2026 · 12(2), 73</span></div>
+              <h3 class="pub__title">Physics-Informed Neural Network and Momentum Contrastive Learning for Battery State of Health Estimation</h3>
+              <p class="pub__authors">J. Jung, <b>Y. C. F. Bassole</b>, Y. Sung</p>
+              <p class="pub__abs">Combines a physics-informed neural network with momentum contrastive learning to estimate the state of health of lithium-ion batteries.</p>
+              <ul class="metrics mono">
+                <li><b>0.095%</b><span>MAE · NASA Li-ion</span></li>
+                <li><b>0.117%</b><span>RMSE</span></li>
+                <li><b>BMS</b><span>real-time inference</span></li>
+              </ul>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1007/s40747-025-02194-z" target="_blank" rel="noopener" class="link-btn">Paper ↗</a>
+                <a href="https://github.com/ingeniously/Physic_Informed_Contrastive_Learning_For_Battery_SOH_Prediction" target="_blank" rel="noopener" class="link-btn">Code ↗</a>
+                <button class="link-btn" data-bib="bib-pinn">BibTeX</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SaNCE -->
+          <article class="pub" data-type="preprint">
+            <figure class="pub__fig" data-lightbox>
+              <img src="assets/img/pub/sance.jpg" alt="Multi-level Risk Trajectory Identification and Safety-aware NCE representation space" loading="lazy">
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--review">Neurocomputing · under review</span></div>
+              <h3 class="pub__title">Safety-aware Trajectory Prediction through Multi-level Risk Identification and Contrastive Learning</h3>
+              <p class="pub__abs">Generates safe, risky and collision trajectories during training and uses them in a safety-aware contrastive loss. Evaluated on ETH/UCY.</p>
+              <ul class="metrics mono">
+                <li><b>0.22 m</b><span>ADE</span></li>
+                <li><b>0.41 m</b><span>FDE</span></li>
+                <li><b>&gt;29%</b><span>error reduction vs. SOTA</span></li>
+              </ul>
+              <div class="pub__links">
+                <a href="https://github.com/ingeniously/Safety_Aware_Noise_Contrastive_Estimation" target="_blank" rel="noopener" class="link-btn">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Debate router -->
+          <article class="pub" data-type="preprint">
+            <figure class="pub__fig pub__fig--svg">
+              <svg viewBox="0 0 520 300" class="diagram" role="img" aria-label="Debate Agent Router: agents alpha and beta debate risk, judge gamma routes to a Qwen3-VL expert sized by risk">
+                <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-fill"/></marker></defs>
+                <rect x="14" y="118" width="96" height="64" rx="10" class="d-box"/><text x="62" y="146" class="d-t">Multi-view</text><text x="62" y="164" class="d-t">+ boxes + Q</text>
+                <rect x="150" y="40" width="104" height="54" rx="10" class="d-box d-a"/><text x="202" y="63" class="d-t">Agent α</text><text x="202" y="80" class="d-s">risk + evidence</text>
+                <rect x="150" y="206" width="104" height="54" rx="10" class="d-box d-a"/><text x="202" y="229" class="d-t">Agent β</text><text x="202" y="246" class="d-s">risk + evidence</text>
+                <rect x="290" y="116" width="96" height="68" rx="10" class="d-box d-j"/><text x="338" y="142" class="d-t">Judge γ</text><text x="338" y="160" class="d-s">router</text>
+                <rect x="420" y="40" width="88" height="44" rx="8" class="d-box d-e1"/><text x="464" y="60" class="d-t">Qwen3-VL</text><text x="464" y="75" class="d-s">2B · Low</text>
+                <rect x="420" y="128" width="88" height="44" rx="8" class="d-box d-e2"/><text x="464" y="148" class="d-t">Qwen3-VL</text><text x="464" y="163" class="d-s">4B · Med</text>
+                <rect x="420" y="216" width="88" height="44" rx="8" class="d-box d-e3"/><text x="464" y="236" class="d-t">Qwen3-VL</text><text x="464" y="251" class="d-s">8B · High</text>
+                <path d="M110 140 L150 72" class="d-ln" marker-end="url(#ar)"/><path d="M110 160 L150 228" class="d-ln" marker-end="url(#ar)"/>
+                <path d="M254 67 L290 132" class="d-ln" marker-end="url(#ar)"/><path d="M254 233 L290 168" class="d-ln" marker-end="url(#ar)"/>
+                <path d="M202 94 L202 206" class="d-ln d-dash"/><text x="214" y="154" class="d-s" text-anchor="start">debate</text>
+                <path d="M386 140 L420 64" class="d-ln" marker-end="url(#ar)"/><path d="M386 150 L420 150" class="d-ln d-hot" marker-end="url(#ar)"/><path d="M386 160 L420 236" class="d-ln" marker-end="url(#ar)"/>
+              </svg>
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--review">Preprint · SSRN 2026</span><span>Knowledge-Based Systems · under review</span></div>
+              <h3 class="pub__title">Debate Agent Router in Mixture of Vision-Language Model Experts for Autonomous Driving</h3>
+              <p class="pub__authors">J. Jung, S. Kim, <b>Y. C. F. Bassole</b>, Y. Sung</p>
+              <p class="pub__abs">Debating agents assess the risk level of a driving question and route it to a small, medium or large Qwen3-VL expert. Evaluated on DriveLM-nuScenes.</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.2139/ssrn.6959429" target="_blank" rel="noopener" class="link-btn">Preprint ↗</a>
+                <button class="link-btn" data-bib="bib-debate">BibTeX</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- LoRA RAG -->
+          <article class="pub" data-type="journal">
+            <figure class="pub__fig" data-lightbox>
+              <img src="assets/img/pub/lora-rag-flow.jpg" alt="RAG pipeline answering a traffic-law query with BERT embeddings and vector retrieval" loading="lazy">
+            </figure>
+            <div class="pub__body">
+              <div class="pub__meta mono"><span class="badge badge--journal">Applied Sciences · SCIE</span><span>MDPI · 2025 · 15(8), 4425</span></div>
+              <h3 class="pub__title">Enhanced Retrieval-Augmented Generation Using Low-Rank Adaptation</h3>
+              <p class="pub__authors">Y. Choi, S. Kim, <b>Y. C. F. Bassole</b>, Y. Sung</p>
+              <p class="pub__abs">RAG for road traffic laws using a LoRA-enhanced BERT embedder and an improved retrieval strategy.</p>
+              <ul class="metrics mono">
+                <li><b>−18.7%</b><span>compute cost</span></li>
+                <li><b>+8.5%</b><span>retrieval accuracy</span></li>
+                <li><b>+6.83%</b><span>CIDEr</span></li>
+              </ul>
+              <div class="pub__links">
+                <a href="https://doi.org/10.3390/app15084425" target="_blank" rel="noopener" class="link-btn">Paper ↗</a>
+                <button class="link-btn" data-bib="bib-rag">BibTeX</button>
+              </div>
+            </div>
+          </article>
         </div>
+        <p class="credit mono">Figures are reproduced from the respective open-access articles and repositories (MDPI, CC BY 4.0; Springer Nature, CC BY-NC-ND 4.0).</p>
+      </div>
+    </section>
+
+    <!-- ============ INDUSTRY ============ -->
+    <section class="section section--alt" id="industry">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker mono">04 — Industry</p>
+          <h2 class="section__title">Work at <em>MotifDrive.</em></h2>
+          
+        </header>
+        <div class="industry">
+          <article class="ind">
+            <div class="ind__viz">
+              <svg viewBox="0 0 320 180" class="road-viz" aria-hidden="true">
+                <path d="M110 180 L150 20 M210 180 L170 20" class="rv-edge"/>
+                <path d="M160 180 L160 20" class="rv-lane"/>
+                <g class="rv-mask"><path d="M120 150 h80 v10 h-80z"/><path d="M137 92 l8 -14 l8 14 h-5 v14 h-6 v-14z"/><path d="M168 110 l6 -10 l6 10 h-4 v8 h-4 v-8z M180 104 l7 -2 v4z"/></g>
+                <g class="rv-box"><rect x="116" y="144" width="88" height="22" rx="2"/><rect x="133" y="74" width="24" height="36" rx="2"/></g>
+                <text x="206" y="141" class="rv-lbl">stop line 0.97</text><text x="104" y="70" class="rv-lbl">ahead 0.94</text>
+              </svg>
+            </div>
+            <h3>Road-marking instance segmentation</h3>
+            <p>Detects road markings (arrows, crosswalks, stop lines) on the front camera. Labels come automatically from the HD map.</p>
+            <ul class="tags"><li>MMDetection</li><li>HD-map auto-labelling</li><li>Fisheye</li></ul>
+            <a class="ind__link mono" href="https://github.com/ingeniously/Roadmarks-detection-model" target="_blank" rel="noopener">repo ↗</a>
+          </article>
+          <article class="ind">
+            <div class="ind__viz">
+              <svg viewBox="0 0 320 180" class="road-viz" aria-hidden="true">
+                <path d="M90 180 C120 120 140 70 150 20" class="rv-curve c1"/><path d="M170 180 C170 120 165 70 160 20" class="rv-curve c2"/><path d="M250 180 C220 120 185 70 170 20" class="rv-curve c3"/>
+                <g class="rv-pts"><circle cx="104" cy="150" r="3"/><circle cx="122" cy="110" r="3"/><circle cx="137" cy="70" r="3"/><circle cx="169" cy="150" r="3"/><circle cx="167" cy="110" r="3"/><circle cx="164" cy="70" r="3"/><circle cx="236" cy="150" r="3"/><circle cx="210" cy="110" r="3"/><circle cx="188" cy="70" r="3"/></g>
+                <text x="10" y="18" class="rv-lbl">lanes 3 · ego 1</text><text x="10" y="31" class="rv-lbl dim">crosswalk 18 m</text>
+              </svg>
+            </div>
+            <h3>Lane &amp; road tracker</h3>
+            <p>One model for lanes, crosswalks and stop lines, with tracking over time.</p>
+            <ul class="tags"><li>CLRerNet</li><li>Multi-task heads</li><li>Tracking</li></ul>
+          </article>
+          <article class="ind">
+            <div class="ind__viz">
+              <svg viewBox="0 0 320 180" class="road-viz" aria-hidden="true">
+                <rect x="40" y="40" width="34" height="86" rx="8" class="tl-body"/><circle cx="57" cy="60" r="10" class="tl-off"/><circle cx="57" cy="83" r="10" class="tl-off"/><circle cx="57" cy="106" r="10" class="tl-on"/>
+                <rect x="32" y="32" width="50" height="102" rx="4" class="rv-trk"/><text x="32" y="26" class="rv-lbl">track #12 · GREEN</text>
+                <path d="M96 83 H150" class="rv-arrow"/><rect x="152" y="58" width="128" height="50" rx="10" class="vlm-box"/><text x="216" y="79" class="rv-lbl" text-anchor="middle">VLM worker</text><text x="216" y="96" class="rv-lbl dim" text-anchor="middle">"proceed · arrow left"</text>
+                <text x="152" y="140" class="rv-lbl">decision → command → planner</text>
+              </svg>
+            </div>
+            <h3>Traffic lights &amp; VLM decisions</h3>
+            <p>Traffic-light tracking combined with a VLM to produce driving decisions.</p>
+            <ul class="tags"><li>Tracking-by-detection</li><li>VLM inference</li><li>ROS 2</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="kicker mono">05 — Projects</p>
+            <h2 class="section__title"><em>Projects.</em></h2>
+          </div>
+          <a class="link-btn" href="https://github.com/ingeniously?tab=repositories" target="_blank" rel="noopener">All 40 repositories ↗</a>
+        </header>
+
+        <div class="projects">
+          <a class="proj proj--wide" href="https://github.com/ingeniously/Safety_Aware_Noise_Contrastive_Estimation" target="_blank" rel="noopener">
+            <div class="proj__img"><img src="assets/img/pub/sance-sampling.jpg" alt="Comparison of trajectory sampling strategies" loading="lazy"></div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#3572A5"></i>Python · PyTorch</span><h3>Safety-Aware Noise Contrastive Estimation</h3><p>Code for safety-aware trajectory prediction.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/Physic_Informed_Contrastive_Learning_For_Battery_SOH_Prediction" target="_blank" rel="noopener">
+            <div class="proj__img"><img src="assets/img/pub/pinn-soh-curve.jpg" alt="Battery SoH degradation versus cycles, original vs augmented" loading="lazy"></div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#3572A5"></i>Python · ★ 3</span><h3>PINN + MoCo Battery SoH</h3><p>Code for battery state-of-health estimation.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/Robotic_Arm_Real_Time_Control_Using_Matlab_GUI" target="_blank" rel="noopener">
+            <div class="proj__img"><img src="assets/img/proj/robotic-arm.jpg" alt="7-DOF robotic arm control panel in MATLAB with Simscape view" loading="lazy"></div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#e16737"></i>MATLAB · ★ 15</span><h3>Robotic Arm Control</h3><p>Designed in SolidWorks, simulated in Simulink, controlled from a MATLAB GUI.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/carla_multiple_scenarios" target="_blank" rel="noopener">
+            <div class="proj__img proj__img--code">
+<pre class="mono"><span class="c-k">import</span> carla
+world = client.load_world(<span class="c-s">'Town04'</span>)
+ego = world.spawn_actor(bp, sp)
+ego.set_autopilot(<span class="c-k">False</span>)
+<span class="c-c"># teacher → student follow</span>
+<span class="c-k">while</span> run:
+    ctrl = pid(ego, teacher)
+    ego.apply_control(ctrl)
+    log(cam.rgb, lidar.pts)</pre>
+            </div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#3572A5"></i>Python · CARLA 0.9.16</span><h3>CARLA Driving Scenarios</h3><p>Driving examples in the CARLA simulator.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/Flutter_ESP32_Domotic" target="_blank" rel="noopener">
+            <div class="proj__img"><img src="assets/img/proj/esp32-domotic.jpg" alt="Flutter app and Firebase realtime database for ESP32 home automation" loading="lazy"></div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#f34b7d"></i>C++ · Flutter · Firebase</span><h3>ESP32 Home Automation</h3><p>Home automation with an ESP32, Firebase and a Flutter app.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/GPRS_Sim800C_HTTPS_Protocol_Stack_With_Thinkspeak" target="_blank" rel="noopener">
+            <div class="proj__img"><img src="assets/img/proj/gprs-board.jpg" alt="Custom SIM800C GPRS board with AVR microcontroller" loading="lazy"></div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#f34b7d"></i>C++ · AVR · AT commands</span><h3>GPRS with SIM800C</h3><p>Sending sensor data over GPRS with a SIM800C board.</p></div>
+          </a>
+          <a class="proj" href="https://www.linkedin.com/posts/cedric-fran%C3%A7ois-bassole_machinelearning-robotics-computervision-activity-6978093155992645632-uZIj" target="_blank" rel="noopener">
+            <div class="proj__img proj__img--svg">
+              <svg viewBox="0 0 200 150" class="hand" aria-hidden="true">
+                <g class="hand__bones"><path d="M100 135 L80 110 L70 85 L64 66 L60 50"/><path d="M100 135 L98 95 L97 68 L96 50 L95 34"/><path d="M100 135 L112 98 L118 72 L121 55 L123 40"/><path d="M100 135 L124 104 L134 84 L140 70 L144 58"/><path d="M100 135 L72 128 L56 116 L46 104 L38 94"/><path d="M80 110 L98 95 L112 98 L124 104"/></g>
+                <g class="hand__pts"><circle cx="100" cy="135" r="3"/><circle cx="80" cy="110" r="3"/><circle cx="70" cy="85" r="3"/><circle cx="64" cy="66" r="3"/><circle cx="60" cy="50" r="3"/><circle cx="98" cy="95" r="3"/><circle cx="97" cy="68" r="3"/><circle cx="96" cy="50" r="3"/><circle cx="95" cy="34" r="3"/><circle cx="112" cy="98" r="3"/><circle cx="118" cy="72" r="3"/><circle cx="121" cy="55" r="3"/><circle cx="123" cy="40" r="3"/><circle cx="124" cy="104" r="3"/><circle cx="134" cy="84" r="3"/><circle cx="140" cy="70" r="3"/><circle cx="144" cy="58" r="3"/><circle cx="72" cy="128" r="3"/><circle cx="56" cy="116" r="3"/><circle cx="46" cy="104" r="3"/><circle cx="38" cy="94" r="3"/></g>
+                <text x="8" y="16" class="rv-lbl">21 landmarks · fingers up: 5 → I²C</text>
+              </svg>
+            </div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#3572A5"></i>Python · MediaPipe · AVR</span><h3>Hand Tracking → Robotic Hand</h3><p>Hand tracking with MediaPipe, sent to an Arduino to control LEDs.</p></div>
+          </a>
+          <a class="proj" href="https://github.com/ingeniously/VHDL_Code_Base" target="_blank" rel="noopener">
+            <div class="proj__img proj__img--code">
+<pre class="mono"><span class="c-k">entity</span> pwm_gen <span class="c-k">is</span>
+  <span class="c-k">port</span>(clk, rst : <span class="c-k">in</span>  std_logic;
+       duty     : <span class="c-k">in</span>  unsigned(7 <span class="c-k">downto</span> 0);
+       pwm_o    : <span class="c-k">out</span> std_logic);
+<span class="c-k">end</span> pwm_gen;
+<span class="c-c">-- synchronous counter compare</span>
+<span class="c-k">process</span>(clk) <span class="c-k">begin</span>
+  <span class="c-k">if</span> rising_edge(clk) <span class="c-k">then</span>
+    cnt &lt;= cnt + 1;</pre>
+            </div>
+            <div class="proj__body"><span class="proj__lang mono"><i style="--c:#adb2cb"></i>VHDL · FPGA</span><h3>VHDL &amp; FPGA</h3><p>VHDL code and FPGA lab work.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE + SKILLS ============ -->
+    <section class="section section--alt" id="experience">
+      <div class="wrap exp">
+        <div>
+          <header class="section__head">
+            <p class="kicker mono">06 — Experience</p>
+            <h2 class="section__title"><em>Experience.</em></h2>
+          </header>
+          <ol class="timeline">
+            <li class="tl tl--now">
+              <span class="tl__when mono">Sep 2026 — now</span>
+              <h3>Autonomous Driving Engineer / AI Scientist · <span>MotifDrive</span></h3>
+              <p>Gangnam, Seoul. Perception and VLM-based decision making for autonomous driving.</p>
+            </li>
+            <li class="tl">
+              <span class="tl__when mono">— Aug 2026</span>
+              <h3>Research Assistant · <span>Dongguk University</span></h3>
+              <p>Seoul. Research on autonomous driving, VLA models and trajectory prediction.</p>
+            </li>
+            <li class="tl">
+              <span class="tl__when mono">Earlier</span>
+              <h3>Embedded Systems Intern · <span>MakerLab</span></h3>
+              <p>GPRS boards and IoT projects with AVR and ESP32.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <header class="section__head">
+            <p class="kicker mono">07 — Stack</p>
+            <h2 class="section__title"><em>Skills.</em></h2>
+          </header>
+          <div class="stack">
+            <div class="stack__group"><h4 class="mono">Models</h4><ul class="tags"><li>VLA / VLM</li><li>Qwen-VL</li><li>Transformers</li><li>Contrastive (MoCo, NCE)</li><li>PINNs</li><li>RAG · LoRA</li><li>Instance segmentation</li><li>Lane detection</li></ul></div>
+            <div class="stack__group"><h4 class="mono">Frameworks</h4><ul class="tags"><li>PyTorch</li><li>MMDetection</li><li>Hugging Face</li><li>TensorFlow</li><li>OpenCV</li><li>MediaPipe</li></ul></div>
+            <div class="stack__group"><h4 class="mono">Autonomy</h4><ul class="tags"><li>ROS 2</li><li>CARLA</li><li>nuScenes</li><li>DriveLM</li><li>ETH/UCY</li><li>HD maps</li><li>Fisheye calibration</li></ul></div>
+            <div class="stack__group"><h4 class="mono">Engineering</h4><ul class="tags"><li>Python</li><li>C / C++</li><li>CUDA GPUs</li><li>Docker</li><li>Linux</li><li>Git</li></ul></div>
+            <div class="stack__group"><h4 class="mono">Hardware</h4><ul class="tags"><li>AVR / Arduino</li><li>ESP32</li><li>FPGA · VHDL</li><li>MATLAB / Simulink</li><li>SolidWorks</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact__inner">
+        <p class="kicker mono">08 — Contact</p>
+        <h2 class="contact__title">Let's <em>talk.</em></h2>
+        <p class="section__sub">Feel free to reach out about research, collaborations or autonomous driving.</p>
+        <div class="contact__actions">
+          <a class="btn btn--primary btn--lg" href="mailto:bassoleyipene@gmail.com">bassoleyipene@gmail.com</a>
+          <button class="btn btn--ghost btn--lg" id="copy-email" data-email="bassoleyipene@gmail.com">Copy email</button>
+        </div>
+        <ul class="contact__links mono">
+          <li><a href="https://github.com/ingeniously" target="_blank" rel="noopener">github/ingeniously ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/cedric-fran%C3%A7ois-bassole" target="_blank" rel="noopener">linkedin ↗</a></li>
+          <li><a href="https://orcid.org/0009-0001-7892-5383" target="_blank" rel="noopener">orcid ↗</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner mono">
+      <span>© <span id="year">2026</span> Yipene Cedric Francois Bassole</span>
+      <span>Seoul · 세드리크</span>
     </div>
+  </footer>
 
-    <!--===== SCROLL REVEAL =====-->
-    <script src="https://unpkg.com/scrollreveal"></script>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview" hidden>
+    <button class="icon-btn lightbox__close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img alt="">
+  </div>
 
-    <!--===== MAIN JS =====-->
-    <script src="assets/js/main.js"></script>
+  <!-- BibTeX modal -->
+  <div class="lightbox" id="bibbox" role="dialog" aria-modal="true" aria-label="BibTeX" hidden>
+    <div class="bib">
+      <div class="bib__head mono"><span>BibTeX</span><div><button class="link-btn" id="bib-copy">Copy</button><button class="icon-btn lightbox__close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+      <pre class="mono" id="bib-text"></pre>
+    </div>
+  </div>
+
+  <template id="bib-math">@article{bassole2026multiconstraint,
+  title   = {Big Data-Driven Multi-Constraint Learning for Adaptive Safe Driving Control},
+  author  = {Bassole, Yipene Cedric Francois and Sung, Yunsick},
+  journal = {Mathematics},
+  volume  = {14},
+  number  = {15},
+  pages   = {2810},
+  year    = {2026},
+  doi     = {10.3390/math14152810}
+}</template>
+  <template id="bib-pinn">@article{jung2026pinn,
+  title   = {Physics-informed neural network and momentum contrastive learning for battery state of health estimation},
+  author  = {Jung, Jiwoo and Bassole, Yipene Cedric Francois and Sung, Yunsick},
+  journal = {Complex \&amp; Intelligent Systems},
+  volume  = {12},
+  number  = {2},
+  pages   = {73},
+  year    = {2026},
+  doi     = {10.1007/s40747-025-02194-z}
+}</template>
+  <template id="bib-debate">@misc{jung2026debate,
+  title  = {Debate Agent Router in Mixture of Vision-Language Model Experts for Autonomous Driving},
+  author = {Jung, Jiwoo and Kim, Sungwoo and Bassole, Yipene Cedric Francois and Sung, Yunsick},
+  year   = {2026},
+  note   = {SSRN preprint},
+  doi    = {10.2139/ssrn.6959429}
+}</template>
+  <template id="bib-rag">@article{choi2025enhanced,
+  title   = {Enhanced Retrieval-Augmented Generation Using Low-Rank Adaptation},
+  author  = {Choi, Yein and Kim, Sungwoo and Bassole, Yipene Cedric Francois and Sung, Yunsick},
+  journal = {Applied Sciences},
+  volume  = {15},
+  number  = {8},
+  pages   = {4425},
+  year    = {2025},
+  doi     = {10.3390/app15084425}
+}</template>
+
+  <script src="assets/js/main.js"></script>
 </body>
-
 </html>
